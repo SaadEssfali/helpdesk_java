@@ -153,7 +153,7 @@ public class Loginpage extends javax.swing.JFrame {
             }
             else{
             JOptionPane.showMessageDialog(null, "Nom d'utilisateur ou mot de passe incorrect. Veuillez réessayer.", "Erreur", JOptionPane.ERROR_MESSAGE);}
-            
+            rs.close();
         } catch (SQLException ex) {
             Logger.getLogger(Loginpage.class.getName()).log(Level.SEVERE, null, ex);
         }
