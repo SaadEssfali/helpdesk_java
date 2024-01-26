@@ -14,6 +14,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 public class Help_desk {
     
+    
       private final static String URL="jdbc:mysql://localhost:3306/helpdesk_db";
     private final static String USER="root";
     private final static String PASSWORD="1958";
