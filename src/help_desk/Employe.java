@@ -12,6 +12,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.sql.ResultSet;
 
+import javax.swing.JOptionPane;
+
 
 
 
@@ -36,9 +38,40 @@ public class Employe extends javax.swing.JFrame {
         EmployeDepar.setText(EmployeInfo.departement);
         EmployeEtage.setText( Integer.toString(EmployeInfo.etage));
         initializedash();
+        loadcombo();
         
    
        
+    }
+    private void loadcombo(){
+        try {
+            Connection cnx = Help_desk.getConnection();
+            PreparedStatement ps1 = cnx.prepareStatement("select Nom from categorieprobleme");
+            ResultSet rs = ps1.executeQuery();
+            while (rs.next()) {
+                
+                Categorie.addItem(rs.getString("Nom"));
+            }
+        } catch (SQLException sQLException) {
+        }
+    }
+    private void suivre(){
+         try {
+             Connection cnx = Help_desk.getConnection();
+PreparedStatement ps = cnx.prepareStatement("INSERT INTO ticket (Description, CategorieID, DateOuverture, Statut, Priorite, EmployeID) " +
+                                             "VALUES (?, (SELECT CategorieID FROM categorieprobleme WHERE Nom = ?), NOW(), 'Ouvert', ?, ?)");             ps.setString(1,Description.getText() );  
+             ps.setString(2,Categorie.getSelectedItem().toString() );
+             ps.setString(3,Priorite.getSelectedItem().toString());
+             ps.setString(4, String.valueOf(EmployeInfo.id));
+             
+             ps.executeUpdate();
+                
+        JOptionPane.showMessageDialog(this, "ticket ajouté avec succès");
+
+         } catch (SQLException ex) {
+             Logger.getLogger(Employe.class.getName()).log(Level.SEVERE, null, ex);
+         }
+        
     }
 
     private void infdashboard(){
@@ -105,9 +138,6 @@ public class Employe extends javax.swing.JFrame {
         sidebarProfil = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        sidebarTechniciens = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
@@ -142,6 +172,18 @@ public class Employe extends javax.swing.JFrame {
         jLabel20 = new javax.swing.JLabel();
         Techniciens = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
+        Creaticket = new javax.swing.JPanel();
+        Priorite = new javax.swing.JComboBox<>();
+        Categorie = new javax.swing.JComboBox<>();
+        jButton1 = new javax.swing.JButton();
+        jLabel22 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        Description = new javax.swing.JTextArea();
+        History = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -222,43 +264,6 @@ public class Employe extends javax.swing.JFrame {
                     .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(15, Short.MAX_VALUE))
-        );
-
-        sidebarTechniciens.setBackground(new java.awt.Color(153, 204, 255));
-        sidebarTechniciens.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                sidebarTechniciensMouseClicked(evt);
-            }
-        });
-
-        jLabel5.setBackground(new java.awt.Color(0, 0, 0));
-        jLabel5.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel5.setText("Techniciens");
-
-        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/help_desk/icons/Workers_1.png"))); // NOI18N
-        jLabel6.setRequestFocusEnabled(false);
-        jLabel6.setVerifyInputWhenFocusTarget(false);
-
-        javax.swing.GroupLayout sidebarTechniciensLayout = new javax.swing.GroupLayout(sidebarTechniciens);
-        sidebarTechniciens.setLayout(sidebarTechniciensLayout);
-        sidebarTechniciensLayout.setHorizontalGroup(
-            sidebarTechniciensLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, sidebarTechniciensLayout.createSequentialGroup()
-                .addGap(35, 35, 35)
-                .addComponent(jLabel6)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel5)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        sidebarTechniciensLayout.setVerticalGroup(
-            sidebarTechniciensLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(sidebarTechniciensLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addGroup(sidebarTechniciensLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(15, 15, 15))
         );
 
         jPanel5.setBackground(new java.awt.Color(153, 204, 255));
@@ -342,7 +347,6 @@ public class Employe extends javax.swing.JFrame {
         SideBarLayout.setHorizontalGroup(
             SideBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(sidebardash, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(sidebarTechniciens, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(sidebarProfil, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -356,12 +360,10 @@ public class Employe extends javax.swing.JFrame {
             .addGroup(SideBarLayout.createSequentialGroup()
                 .addGap(29, 29, 29)
                 .addComponent(jLabel21)
-                .addGap(18, 18, 18)
+                .addGap(35, 35, 35)
                 .addComponent(sidebardash, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(sidebarProfil, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(sidebarTechniciens, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -662,6 +664,116 @@ public class Employe extends javax.swing.JFrame {
 
         mainPanel.add(Techniciens, "card2");
 
+        Priorite.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Basse", "Moyenne", "Haute" }));
+        Priorite.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                PrioriteActionPerformed(evt);
+            }
+        });
+
+        Categorie.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CategorieActionPerformed(evt);
+            }
+        });
+
+        jButton1.setText("Suivre");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        jLabel22.setText("Priorité");
+
+        jLabel5.setText("Catégorie");
+
+        jLabel6.setText("Description");
+
+        Description.setColumns(20);
+        Description.setRows(5);
+        jScrollPane1.setViewportView(Description);
+
+        javax.swing.GroupLayout CreaticketLayout = new javax.swing.GroupLayout(Creaticket);
+        Creaticket.setLayout(CreaticketLayout);
+        CreaticketLayout.setHorizontalGroup(
+            CreaticketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(CreaticketLayout.createSequentialGroup()
+                .addGap(31, 31, 31)
+                .addGroup(CreaticketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5))
+                .addGroup(CreaticketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(CreaticketLayout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 365, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(102, Short.MAX_VALUE))
+                    .addGroup(CreaticketLayout.createSequentialGroup()
+                        .addGap(21, 21, 21)
+                        .addGroup(CreaticketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(Categorie, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(Priorite, 0, 144, Short.MAX_VALUE))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, CreaticketLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(43, 43, 43))
+        );
+        CreaticketLayout.setVerticalGroup(
+            CreaticketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(CreaticketLayout.createSequentialGroup()
+                .addGap(108, 108, 108)
+                .addGroup(CreaticketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Priorite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel22))
+                .addGap(30, 30, 30)
+                .addGroup(CreaticketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Categorie, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5))
+                .addGap(26, 26, 26)
+                .addGroup(CreaticketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel6)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(48, 48, 48)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(66, Short.MAX_VALUE))
+        );
+
+        mainPanel.add(Creaticket, "card5");
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane2.setViewportView(jTable1);
+
+        javax.swing.GroupLayout HistoryLayout = new javax.swing.GroupLayout(History);
+        History.setLayout(HistoryLayout);
+        HistoryLayout.setHorizontalGroup(
+            HistoryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(HistoryLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        HistoryLayout.setVerticalGroup(
+            HistoryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(HistoryLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 554, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        mainPanel.add(History, "card6");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -697,13 +809,13 @@ public class Employe extends javax.swing.JFrame {
         mainPanel.revalidate();
         sidebardash.setBackground(Selected);
         sidebarProfil.setBackground(Blueciel);
-        sidebarTechniciens.setBackground(Blueciel);
+       
          jPanel5.setBackground(Blueciel);
         jPanel6.setBackground(Blueciel);
     }
     private void sidebarProfilMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebarProfilMouseClicked
         sidebardash.setBackground(Blueciel);
-         sidebarTechniciens.setBackground(Blueciel);
+   
          sidebarProfil.setBackground(Selected);
           jPanel5.setBackground(Blueciel);
         jPanel6.setBackground(Blueciel);
@@ -722,23 +834,14 @@ public class Employe extends javax.swing.JFrame {
          
     }//GEN-LAST:event_TechniciensMouseClicked
 
-    private void sidebarTechniciensMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebarTechniciensMouseClicked
-        mainPanel.removeAll();
-        mainPanel.add(Techniciens);
-        mainPanel.repaint();
-        mainPanel.revalidate();
-        sidebardash.setBackground(Blueciel);
-        sidebarProfil.setBackground(Blueciel);
-        sidebarTechniciens.setBackground(Selected);
-        jPanel5.setBackground(Blueciel);
-        jPanel6.setBackground(Blueciel);
-        // TODO add your handling code here:
-    }//GEN-LAST:event_sidebarTechniciensMouseClicked
-
     private void jPanel5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel5MouseClicked
 
         // TODO add your handling code here:
-         sidebarTechniciens.setBackground(Blueciel);
+        mainPanel.removeAll();
+        mainPanel.add(Creaticket);
+         mainPanel.repaint();
+        mainPanel.revalidate();
+    
         sidebarProfil.setBackground(Blueciel);
         sidebardash.setBackground(Blueciel);
         jPanel5.setBackground(Selected);
@@ -747,12 +850,25 @@ public class Employe extends javax.swing.JFrame {
 
     private void jPanel6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel6MouseClicked
         sidebardash.setBackground(Blueciel);
-         sidebarTechniciens.setBackground(Blueciel);
+ 
          jPanel6.setBackground(Selected);
          jPanel5.setBackground(Blueciel);
           sidebarProfil.setBackground(Blueciel);
         // TODO add your handling code here:
     }//GEN-LAST:event_jPanel6MouseClicked
+
+    private void PrioriteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PrioriteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_PrioriteActionPerformed
+
+    private void CategorieActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategorieActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CategorieActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        suivre();
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -760,18 +876,24 @@ public class Employe extends javax.swing.JFrame {
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> Categorie;
+    private javax.swing.JPanel Creaticket;
     private javax.swing.JPanel Dashboardpanel;
+    private javax.swing.JTextArea Description;
     private javax.swing.JLabel EmployeDepar;
     private javax.swing.JLabel EmployeEtage;
     private javax.swing.JLabel EmployePrenom;
     private javax.swing.JLabel EmployeService;
+    private javax.swing.JPanel History;
     private javax.swing.JLabel NTC;
     private javax.swing.JLabel NTEC;
     private javax.swing.JLabel NTR;
     private javax.swing.JLabel Nomemploye;
+    private javax.swing.JComboBox<String> Priorite;
     private javax.swing.JPanel Profil;
     private javax.swing.JPanel SideBar;
     private javax.swing.JPanel Techniciens;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -786,6 +908,7 @@ public class Employe extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -799,10 +922,12 @@ public class Employe extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable jTable1;
     private javax.swing.JPanel mainPanel;
     private javax.swing.JLabel nombre;
     private javax.swing.JPanel sidebarProfil;
-    private javax.swing.JPanel sidebarTechniciens;
     private javax.swing.JPanel sidebardash;
     // End of variables declaration//GEN-END:variables
 }

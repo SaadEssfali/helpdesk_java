@@ -147,11 +147,13 @@ public class Loginpage extends javax.swing.JFrame {
                     EmployeInfo.numtel = rs.getString("NumTel");
                     EmployeInfo.numbureau = rs.getString("NumBureau");
                     EmployeInfo.etage = rs.getInt("Etage");
+                    this.setVisible(false);
                 } catch (SQLException sQLException) {
                 }
                 Employe employeform = new Employe();
                 employeform.setLocationRelativeTo(null);
                 employeform.setVisible(true);
+               
                 
             }
             else{

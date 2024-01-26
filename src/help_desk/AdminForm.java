@@ -1734,7 +1734,7 @@ public class AdminForm extends javax.swing.JFrame {
                     
                     
                   String description =(String) jTable3.getValueAt(selectedRow, 1);
-                  String cat=(String) jTable3.getValueAt(selectedRow, 2);
+  
                   txtdescription.setText(description);
                
                   
