@@ -1,37 +1,53 @@
+package help_desk;
+
+
+import java.awt.Color;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.table.DefaultTableModel;
+
+
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package help_desk;
-import help_desk.admininternalframe.Employé;
-import help_desk.admininternalframe.Technicien;
-import help_desk.admininternalframe.dashboard;
-import java.awt.Color;
 
 /**
  *
  * @author ADMIN
  */
 public class AdminForm extends javax.swing.JFrame {
+    
+    Color lightblue = new  Color(73, 109, 219);
+    Color selected = new Color(35, 31, 32);
 
     /**
      * Creates new form AdminForm
      */
-     Color DefaultColor,ClickedColor;
     public AdminForm() {
         initComponents();
-        DefaultColor = new Color(0,72,153);
-        ClickedColor = new Color(25, 25, 25);
-        
-        
-        dash.setBackground(DefaultColor);
-        emp.setBackground(DefaultColor);
-        tech.setBackground(DefaultColor);
-        tick.setBackground(DefaultColor);
-        
+        java.sql.Connection cnx = Help_desk.getConnection();
+        selection();
+        technicien();
+        ticket();
+        ticketresolut();
+        nbremploye();
+        selectionemploye();
+        selectionticket();
+
     }
-    
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -42,257 +58,1035 @@ public class AdminForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
+        SideBar = new javax.swing.JPanel();
+        sidebardash = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        MenuName = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
-        dash = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        emp = new javax.swing.JPanel();
+        sidebartechnicien = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        sidebaremploye = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        sidebarticket = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        tech = new javax.swing.JPanel();
+        mainPanel = new javax.swing.JPanel();
+        dashboardpanel = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        nombretechnicien = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        ticketresolut = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
+        jLabel25 = new javax.swing.JLabel();
+        nombreticket = new javax.swing.JLabel();
+        jPanel6 = new javax.swing.JPanel();
+        jLabel26 = new javax.swing.JLabel();
+        nombreemploye = new javax.swing.JLabel();
+        technicienpanel = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
-        tick = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
-        jDesktopPanel = new javax.swing.JDesktopPane();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        txtName = new javax.swing.JTextField();
+        txtPrenom = new javax.swing.JTextField();
+        txtSpecialite = new javax.swing.JTextField();
+        txtUsername = new javax.swing.JTextField();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        txtTelephone = new javax.swing.JTextField();
+        txtBureau = new javax.swing.JTextField();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
+        jLabel15 = new javax.swing.JLabel();
+        ajouter = new javax.swing.JButton();
+        supprimer = new javax.swing.JButton();
+        supprimer1 = new javax.swing.JButton();
+        supprimer2 = new javax.swing.JButton();
+        txtDepartement = new javax.swing.JTextField();
+        txtService = new javax.swing.JTextField();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
+        txtPass = new javax.swing.JPasswordField();
+        employepanel = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel16 = new javax.swing.JLabel();
+        txtnom = new javax.swing.JTextField();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        txtuser = new javax.swing.JTextField();
+        jLabel19 = new javax.swing.JLabel();
+        txtprenom = new javax.swing.JTextField();
+        jLabel20 = new javax.swing.JLabel();
+        txttel = new javax.swing.JTextField();
+        jLabel21 = new javax.swing.JLabel();
+        txtdepa = new javax.swing.JTextField();
+        jLabel22 = new javax.swing.JLabel();
+        txtetage = new javax.swing.JTextField();
+        jLabel23 = new javax.swing.JLabel();
+        txtbureau = new javax.swing.JTextField();
+        jLabel24 = new javax.swing.JLabel();
+        txtservice = new javax.swing.JTextField();
+        jButton1 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        txtpass = new javax.swing.JPasswordField();
+        ticketpanel = new javax.swing.JPanel();
+        jPanel7 = new javax.swing.JPanel();
+        jLabel32 = new javax.swing.JLabel();
+        jLabel31 = new javax.swing.JLabel();
+        jLabel33 = new javax.swing.JLabel();
+        jLabel34 = new javax.swing.JLabel();
+        jLabel35 = new javax.swing.JLabel();
+        jLabel36 = new javax.swing.JLabel();
+        jLabel37 = new javax.swing.JLabel();
+        txtcategorie = new javax.swing.JComboBox<>();
+        txtstatut = new javax.swing.JComboBox<>();
+        txtemploye = new javax.swing.JTextField();
+        txtpriorite = new javax.swing.JComboBox<>();
+        txtdescription = new javax.swing.JTextField();
+        txtouvert = new com.toedter.calendar.JDateChooser();
+        txtferme = new com.toedter.calendar.JDateChooser();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTable3 = new javax.swing.JTable();
+        jButton2 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
+        jButton7 = new javax.swing.JButton();
+        jButton8 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(909, 566));
+        setTitle("HELPDESK");
+        setPreferredSize(new java.awt.Dimension(1000, 609));
+        setSize(new java.awt.Dimension(0, 0));
+        getContentPane().setLayout(null);
 
-        jPanel1.setPreferredSize(new java.awt.Dimension(598, 525));
+        SideBar.setBackground(new java.awt.Color(73, 109, 219));
+        SideBar.setPreferredSize(new java.awt.Dimension(222, 350));
 
-        jPanel2.setBackground(new java.awt.Color(204, 102, 0));
+        sidebardash.setBackground(new java.awt.Color(73, 109, 219));
+        sidebardash.setPreferredSize(new java.awt.Dimension(150, 48));
 
-        jLabel1.setText("exit");
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/help_desk/combo_chart_40px.png"))); // NOI18N
+        jLabel1.setText("Dashboard");
         jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel1MouseClicked(evt);
             }
         });
 
-        MenuName.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        MenuName.setText("Dashboard");
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(67, 67, 67))
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(91, 91, 91)
-                .addComponent(MenuName, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        javax.swing.GroupLayout sidebardashLayout = new javax.swing.GroupLayout(sidebardash);
+        sidebardash.setLayout(sidebardashLayout);
+        sidebardashLayout.setHorizontalGroup(
+            sidebardashLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sidebardashLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(45, Short.MAX_VALUE))
         );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(35, 35, 35)
-                .addComponent(MenuName)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 45, Short.MAX_VALUE)
+        sidebardashLayout.setVerticalGroup(
+            sidebardashLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, sidebardashLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel1)
-                .addGap(32, 32, 32))
-        );
-
-        jPanel3.setBackground(new java.awt.Color(0, 72, 153));
-
-        dash.setBackground(new java.awt.Color(0, 72, 153));
-        dash.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                dashMouseClicked(evt);
-            }
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                dashMousePressed(evt);
-            }
-        });
-
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/help_desk/combo_chart_40px.png"))); // NOI18N
-        jLabel2.setText("Dashboard");
-        jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                jLabel2MousePressed(evt);
-            }
-        });
-
-        javax.swing.GroupLayout dashLayout = new javax.swing.GroupLayout(dash);
-        dash.setLayout(dashLayout);
-        dashLayout.setHorizontalGroup(
-            dashLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel2)
                 .addContainerGap())
         );
-        dashLayout.setVerticalGroup(
-            dashLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(dashLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
 
-        emp.setBackground(new java.awt.Color(0, 72, 153));
-        emp.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                empMousePressed(evt);
+        sidebartechnicien.setBackground(new java.awt.Color(73, 109, 219));
+        sidebartechnicien.setForeground(new java.awt.Color(73, 109, 219));
+        sidebartechnicien.setPreferredSize(new java.awt.Dimension(150, 48));
+        sidebartechnicien.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                sidebartechnicienMouseClicked(evt);
             }
         });
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/help_desk/workers_40px.png"))); // NOI18N
+        jLabel4.setText("Technicien");
+
+        javax.swing.GroupLayout sidebartechnicienLayout = new javax.swing.GroupLayout(sidebartechnicien);
+        sidebartechnicien.setLayout(sidebartechnicienLayout);
+        sidebartechnicienLayout.setHorizontalGroup(
+            sidebartechnicienLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sidebartechnicienLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 157, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        sidebartechnicienLayout.setVerticalGroup(
+            sidebartechnicienLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sidebartechnicienLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(15, 15, 15))
+        );
+
+        sidebaremploye.setBackground(new java.awt.Color(73, 109, 219));
+        sidebaremploye.setForeground(new java.awt.Color(73, 109, 219));
+        sidebaremploye.setPreferredSize(new java.awt.Dimension(150, 48));
+        sidebaremploye.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                sidebaremployeMouseClicked(evt);
+            }
+        });
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/help_desk/management_48px.png"))); // NOI18N
+        jLabel5.setText("Employe");
+
+        javax.swing.GroupLayout sidebaremployeLayout = new javax.swing.GroupLayout(sidebaremploye);
+        sidebaremploye.setLayout(sidebaremployeLayout);
+        sidebaremployeLayout.setHorizontalGroup(
+            sidebaremployeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sidebaremployeLayout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(37, Short.MAX_VALUE))
+        );
+        sidebaremployeLayout.setVerticalGroup(
+            sidebaremployeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, sidebaremployeLayout.createSequentialGroup()
+                .addComponent(jLabel5)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+
+        sidebarticket.setBackground(new java.awt.Color(73, 109, 219));
+        sidebarticket.setPreferredSize(new java.awt.Dimension(150, 48));
+        sidebarticket.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                sidebarticketMouseClicked(evt);
+            }
+        });
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/help_desk/management_48px.png"))); // NOI18N
-        jLabel6.setText("Employé");
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/help_desk/combi_ticket_30px.png"))); // NOI18N
+        jLabel6.setText("Ticket");
 
-        javax.swing.GroupLayout empLayout = new javax.swing.GroupLayout(emp);
-        emp.setLayout(empLayout);
-        empLayout.setHorizontalGroup(
-            empLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, empLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel6)
-                .addGap(20, 20, 20))
+        javax.swing.GroupLayout sidebarticketLayout = new javax.swing.GroupLayout(sidebarticket);
+        sidebarticket.setLayout(sidebarticketLayout);
+        sidebarticketLayout.setHorizontalGroup(
+            sidebarticketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sidebarticketLayout.createSequentialGroup()
+                .addGap(23, 23, 23)
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(63, Short.MAX_VALUE))
         );
-        empLayout.setVerticalGroup(
-            empLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(empLayout.createSequentialGroup()
+        sidebarticketLayout.setVerticalGroup(
+            sidebarticketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sidebarticketLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel6)
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        tech.setBackground(new java.awt.Color(0, 72, 153));
-        tech.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                techMousePressed(evt);
-            }
-        });
-
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/help_desk/workers_40px.png"))); // NOI18N
-        jLabel7.setText("Technicien");
-
-        javax.swing.GroupLayout techLayout = new javax.swing.GroupLayout(tech);
-        tech.setLayout(techLayout);
-        techLayout.setHorizontalGroup(
-            techLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, techLayout.createSequentialGroup()
-                .addContainerGap(9, Short.MAX_VALUE)
-                .addComponent(jLabel7)
-                .addGap(20, 20, 20))
+        javax.swing.GroupLayout SideBarLayout = new javax.swing.GroupLayout(SideBar);
+        SideBar.setLayout(SideBarLayout);
+        SideBarLayout.setHorizontalGroup(
+            SideBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(SideBarLayout.createSequentialGroup()
+                .addContainerGap(39, Short.MAX_VALUE)
+                .addGroup(SideBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(sidebaremploye, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sidebartechnicien, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sidebardash, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sidebarticket, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
         );
-        techLayout.setVerticalGroup(
-            techLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(techLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel7)
+        SideBarLayout.setVerticalGroup(
+            SideBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(SideBarLayout.createSequentialGroup()
+                .addGap(87, 87, 87)
+                .addComponent(sidebardash, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(59, 59, 59)
+                .addComponent(sidebartechnicien, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(59, 59, 59)
+                .addComponent(sidebaremploye, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(59, 59, 59)
+                .addComponent(sidebarticket, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        tick.setBackground(new java.awt.Color(0, 72, 153));
-        tick.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mousePressed(java.awt.event.MouseEvent evt) {
-                tickMousePressed(evt);
-            }
-        });
+        getContentPane().add(SideBar);
+        SideBar.setBounds(0, 0, 222, 570);
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/help_desk/combi_ticket_30px.png"))); // NOI18N
-        jLabel8.setText("Ticket");
+        mainPanel.setPreferredSize(new java.awt.Dimension(736, 1203));
+        mainPanel.setLayout(new java.awt.CardLayout());
 
-        javax.swing.GroupLayout tickLayout = new javax.swing.GroupLayout(tick);
-        tick.setLayout(tickLayout);
-        tickLayout.setHorizontalGroup(
-            tickLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, tickLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel8)
-                .addGap(35, 35, 35))
-        );
-        tickLayout.setVerticalGroup(
-            tickLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(tickLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel8)
-                .addContainerGap(31, Short.MAX_VALUE))
-        );
+        jPanel3.setBackground(new java.awt.Color(51, 102, 255));
+
+        jLabel2.setText("Nombre Totale de Techniciens");
+
+        nombretechnicien.setText("jLabel27");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(dash, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(emp, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(tech, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(tick, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addContainerGap(46, Short.MAX_VALUE)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(38, 38, 38))
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(100, 100, 100)
+                .addComponent(nombretechnicien)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(29, 29, 29)
-                .addComponent(dash, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29)
-                .addComponent(emp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29)
-                .addComponent(tech, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29)
-                .addComponent(tick, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(21, 21, 21)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(nombretechnicien)
+                .addContainerGap(96, Short.MAX_VALUE))
         );
 
-        jDesktopPanel.setBackground(new java.awt.Color(255, 255, 255));
-        jDesktopPanel.setPreferredSize(new java.awt.Dimension(860, 610));
+        jPanel4.setBackground(new java.awt.Color(0, 153, 0));
+        jPanel4.setPreferredSize(new java.awt.Dimension(253, 180));
 
-        javax.swing.GroupLayout jDesktopPanelLayout = new javax.swing.GroupLayout(jDesktopPanel);
-        jDesktopPanel.setLayout(jDesktopPanelLayout);
-        jDesktopPanelLayout.setHorizontalGroup(
-            jDesktopPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 5813, Short.MAX_VALUE)
+        jLabel3.setText("Nombre de Tickets Resolus");
+        jLabel3.setPreferredSize(new java.awt.Dimension(162, 16));
+
+        ticketresolut.setText("jLabel28");
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(38, 38, 38)
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(93, 93, 93)
+                        .addComponent(ticketresolut, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(63, Short.MAX_VALUE))
         );
-        jDesktopPanelLayout.setVerticalGroup(
-            jDesktopPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(32, 32, 32)
+                .addComponent(ticketresolut)
+                .addContainerGap(90, Short.MAX_VALUE))
         );
+
+        jPanel5.setBackground(new java.awt.Color(255, 102, 0));
+        jPanel5.setPreferredSize(new java.awt.Dimension(253, 180));
+
+        jLabel25.setText("Nombre de Tickets ");
+        jLabel25.setPreferredSize(new java.awt.Dimension(162, 16));
+
+        nombreticket.setText("jLabel29");
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGap(50, 50, 50)
+                        .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGap(88, 88, 88)
+                        .addComponent(nombreticket, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(41, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(23, 23, 23)
+                .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(28, 28, 28)
+                .addComponent(nombreticket)
+                .addContainerGap(97, Short.MAX_VALUE))
+        );
+
+        jPanel6.setBackground(new java.awt.Color(51, 255, 255));
+        jPanel6.setPreferredSize(new java.awt.Dimension(253, 180));
+
+        jLabel26.setText("Nombre Totale d'employé");
+        jLabel26.setPreferredSize(new java.awt.Dimension(162, 16));
+
+        nombreemploye.setText("jLabel30");
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(52, 52, 52)
+                .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(48, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(nombreemploye, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(101, 101, 101))
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(26, 26, 26)
+                .addComponent(nombreemploye)
+                .addContainerGap(96, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout dashboardpanelLayout = new javax.swing.GroupLayout(dashboardpanel);
+        dashboardpanel.setLayout(dashboardpanelLayout);
+        dashboardpanelLayout.setHorizontalGroup(
+            dashboardpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dashboardpanelLayout.createSequentialGroup()
+                .addGap(45, 45, 45)
+                .addGroup(dashboardpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(155, 155, 155)
+                .addGroup(dashboardpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(64, Short.MAX_VALUE))
+        );
+        dashboardpanelLayout.setVerticalGroup(
+            dashboardpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dashboardpanelLayout.createSequentialGroup()
+                .addGap(77, 77, 77)
+                .addGroup(dashboardpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(27, 27, 27)
+                .addGroup(dashboardpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(106, Short.MAX_VALUE))
+        );
+
+        mainPanel.add(dashboardpanel, "card2");
+
+        technicienpanel.setPreferredSize(new java.awt.Dimension(736, 1203));
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel7.setText("Nom");
+
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel8.setText("Prenom");
+
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel9.setText("Specialité");
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel10.setText("UserName");
+
+        txtName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNameActionPerformed(evt);
+            }
+        });
+
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel11.setText("Telephone");
+
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel12.setText("N°Bureau");
+
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel13.setText("Mot de passe");
+
+        jLabel14.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel14.setText("Departement");
+
+        jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel15.setText("Service");
+
+        ajouter.setBackground(new java.awt.Color(46, 139, 87));
+        ajouter.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        ajouter.setForeground(new java.awt.Color(255, 255, 255));
+        ajouter.setText("Ajouter");
+        ajouter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ajouterActionPerformed(evt);
+            }
+        });
+
+        supprimer.setBackground(new java.awt.Color(204, 0, 0));
+        supprimer.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        supprimer.setForeground(new java.awt.Color(255, 255, 255));
+        supprimer.setText("Supprimer");
+        supprimer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                supprimerActionPerformed(evt);
+            }
+        });
+
+        supprimer1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        supprimer1.setText("Mettre à jour");
+        supprimer1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                supprimer1MouseClicked(evt);
+            }
+        });
+        supprimer1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                supprimer1ActionPerformed(evt);
+            }
+        });
+
+        supprimer2.setBackground(new java.awt.Color(0, 0, 0));
+        supprimer2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        supprimer2.setForeground(new java.awt.Color(255, 255, 255));
+        supprimer2.setText("Vider");
+        supprimer2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                supprimer2ActionPerformed(evt);
+            }
+        });
+
+        txtDepartement.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtDepartementActionPerformed(evt);
+            }
+        });
+
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Nom", "Prenom", "UserName", "MotDePasse", "Departement", "N-Service", "NumBureau", "NumTel", "Specialite"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, true, true, true, true, true, true, true, true, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTable2.getTableHeader().setReorderingAllowed(false);
+        jTable2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable2MouseClicked(evt);
+            }
+        });
+        jScrollPane2.setViewportView(jTable2);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jDesktopPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 5813, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(39, 39, 39)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtName)
+                            .addComponent(txtPrenom)
+                            .addComponent(txtSpecialite, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE))
+                        .addGap(47, 47, 47)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabel13))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(txtBureau)
+                                    .addComponent(txtTelephone, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE))
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addGap(24, 24, 24)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtDepartement, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                            .addComponent(txtService)
+                            .addComponent(txtPass)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(66, 66, 66)
+                        .addComponent(ajouter, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(29, 29, 29)
+                        .addComponent(supprimer)
+                        .addGap(32, 32, 32)
+                        .addComponent(supprimer1)
+                        .addGap(18, 18, 18)
+                        .addComponent(supprimer2, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 740, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(21, 21, 21)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addContainerGap())
-                    .addComponent(jDesktopPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 359, Short.MAX_VALUE)))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel7)
+                        .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel10)
+                        .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel13))
+                    .addComponent(txtPass, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8)
+                    .addComponent(txtPrenom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel11)
+                    .addComponent(txtTelephone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel14)
+                    .addComponent(txtDepartement, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(19, 19, 19)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtBureau, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel9)
+                        .addComponent(txtSpecialite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel12)
+                        .addComponent(jLabel15)
+                        .addComponent(txtService, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(99, 99, 99)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ajouter, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(supprimer, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(supprimer1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(supprimer2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(47, 47, 47)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 278, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(611, Short.MAX_VALUE))
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 5985, Short.MAX_VALUE)
+        javax.swing.GroupLayout technicienpanelLayout = new javax.swing.GroupLayout(technicienpanel);
+        technicienpanel.setLayout(technicienpanelLayout);
+        technicienpanelLayout.setHorizontalGroup(
+            technicienpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(technicienpanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        technicienpanelLayout.setVerticalGroup(
+            technicienpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(technicienpanelLayout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
+
+        mainPanel.add(technicienpanel, "card3");
+
+        jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel16.setText("Nom");
+
+        txtnom.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtnomActionPerformed(evt);
+            }
+        });
+
+        jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel17.setText("UserName");
+
+        jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel18.setText("Mot De Passe");
+
+        jLabel19.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel19.setText("Prenom");
+
+        txtprenom.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtprenomActionPerformed(evt);
+            }
+        });
+
+        jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel20.setText("Telephone");
+
+        jLabel21.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel21.setText("Departement");
+
+        txtdepa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtdepaActionPerformed(evt);
+            }
+        });
+
+        jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel22.setText("Etage");
+
+        jLabel23.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel23.setText("N°Bureau");
+
+        jLabel24.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel24.setText("Service");
+
+        jButton1.setBackground(new java.awt.Color(46, 139, 87));
+        jButton1.setFont(new java.awt.Font("Verdana", 1, 14)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("Ajouter");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        jButton5.setBackground(new java.awt.Color(223, 16, 16));
+        jButton5.setFont(new java.awt.Font("Verdana", 1, 14)); // NOI18N
+        jButton5.setForeground(new java.awt.Color(255, 255, 255));
+        jButton5.setText("Supprimer");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+
+        jButton3.setFont(new java.awt.Font("Verdana", 1, 14)); // NOI18N
+        jButton3.setText("Mettre à Jour");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
+
+        jButton4.setBackground(new java.awt.Color(0, 0, 0));
+        jButton4.setFont(new java.awt.Font("Verdana", 1, 14)); // NOI18N
+        jButton4.setForeground(new java.awt.Color(255, 255, 255));
+        jButton4.setText("Vider");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtetage, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 17, Short.MAX_VALUE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(jLabel19, javax.swing.GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE)
+                                    .addComponent(jLabel16, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(txtprenom, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE)
+                                    .addComponent(txtnom))
+                                .addGap(16, 16, 16)))
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(150, 150, 150)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtuser, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txttel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtbureau, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel21)
+                                    .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(txtdepa, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtpass, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE)
+                                    .addComponent(txtservice))
+                                .addGap(31, 31, 31))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel20)
+                                    .addComponent(jButton5)
+                                    .addComponent(jLabel17, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(34, 34, 34)
+                                .addComponent(jButton3)
+                                .addGap(29, 29, 29)
+                                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jScrollPane1)
+                        .addGap(15, 15, 15))))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel16)
+                    .addComponent(txtnom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel17)
+                    .addComponent(txtuser, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel18)
+                    .addComponent(txtpass, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(29, 29, 29)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel19)
+                    .addComponent(txtprenom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel20)
+                    .addComponent(jLabel21)
+                    .addComponent(txtdepa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txttel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(24, 24, 24)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel22)
+                    .addComponent(txtetage, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel23)
+                    .addComponent(txtbureau, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel24)
+                    .addComponent(txtservice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(39, 39, 39)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(26, 26, 26)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 293, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(126, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout employepanelLayout = new javax.swing.GroupLayout(employepanel);
+        employepanel.setLayout(employepanelLayout);
+        employepanelLayout.setHorizontalGroup(
+            employepanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(employepanelLayout.createSequentialGroup()
+                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        employepanelLayout.setVerticalGroup(
+            employepanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+
+        mainPanel.add(employepanel, "card4");
+
+        ticketpanel.setPreferredSize(new java.awt.Dimension(840, 665));
+
+        jPanel7.setPreferredSize(new java.awt.Dimension(740, 665));
+
+        jLabel32.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel32.setText("Categorie ID");
+
+        jLabel31.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel31.setText("Employe ID");
+
+        jLabel33.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel33.setText("Statut");
+
+        jLabel34.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel34.setText("Description");
+
+        jLabel35.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel35.setText("Priorité");
+
+        jLabel36.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel36.setText("Date Ouverture");
+
+        jLabel37.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel37.setText("Date Cloture");
+
+        txtcategorie.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        txtstatut.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        txtpriorite.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        txtpriorite.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtprioriteActionPerformed(evt);
+            }
+        });
+
+        jTable3.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane3.setViewportView(jTable3);
+
+        jButton2.setBackground(new java.awt.Color(46, 139, 87));
+        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton2.setForeground(new java.awt.Color(255, 255, 255));
+        jButton2.setText("Ajouter");
+
+        jButton6.setBackground(new java.awt.Color(223, 16, 16));
+        jButton6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton6.setForeground(new java.awt.Color(255, 255, 255));
+        jButton6.setText("Supprimer");
+
+        jButton7.setBackground(new java.awt.Color(0, 0, 0));
+        jButton7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton7.setForeground(new java.awt.Color(255, 255, 255));
+        jButton7.setText("Mettre a jour");
+
+        jButton8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton8.setText("Vider");
+
+        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
+        jPanel7.setLayout(jPanel7Layout);
+        jPanel7Layout.setHorizontalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
+                                .addComponent(jLabel36, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(30, 30, 30)
+                                .addComponent(txtouvert, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(81, 81, 81)
+                                .addComponent(jLabel37, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(82, 82, 82))
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addComponent(jLabel32, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtcategorie, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(57, 57, 57)
+                                .addComponent(jLabel31, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtemploye, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(16, 16, 16)))
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel7Layout.createSequentialGroup()
+                                .addComponent(txtferme, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
+                                .addComponent(jLabel33, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtpriorite, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtstatut, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(18, 18, 18))))
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addComponent(jLabel34, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtdescription, javax.swing.GroupLayout.PREFERRED_SIZE, 480, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel35, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addGap(62, 62, 62)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(41, 41, 41)
+                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(43, 43, 43)
+                        .addComponent(jButton7)
+                        .addGap(50, 50, 50)
+                        .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addGap(43, 43, 43)
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 695, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(102, Short.MAX_VALUE))
+        );
+        jPanel7Layout.setVerticalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel32)
+                    .addComponent(jLabel31)
+                    .addComponent(jLabel33)
+                    .addComponent(txtcategorie, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtemploye, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtstatut, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(27, 27, 27)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel34)
+                        .addComponent(txtdescription, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addGap(13, 13, 13)
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel35)
+                            .addComponent(txtpriorite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(24, 24, 24)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(txtouvert, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel36)
+                        .addComponent(jLabel37, javax.swing.GroupLayout.Alignment.LEADING))
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addGap(2, 2, 2)
+                        .addComponent(txtferme, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(42, 42, 42)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(55, 55, 55)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout ticketpanelLayout = new javax.swing.GroupLayout(ticketpanel);
+        ticketpanel.setLayout(ticketpanelLayout);
+        ticketpanelLayout.setHorizontalGroup(
+            ticketpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, 770, Short.MAX_VALUE)
+        );
+        ticketpanelLayout.setVerticalGroup(
+            ticketpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, 613, Short.MAX_VALUE)
+        );
+
+        mainPanel.add(ticketpanel, "card5");
+
+        getContentPane().add(mainPanel);
+        mainPanel.setBounds(230, 0, 770, 570);
 
         pack();
         setLocationRelativeTo(null);
@@ -300,65 +1094,671 @@ public class AdminForm extends javax.swing.JFrame {
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
         // TODO add your handling code here:
-     this.dispose();
+        initializedash();
     }//GEN-LAST:event_jLabel1MouseClicked
 
-    private void dashMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_dashMousePressed
-        // TODO add your handling code here:
-        dash.setBackground(ClickedColor);
-        emp.setBackground(DefaultColor);
-        tech.setBackground(DefaultColor);
-        tick.setBackground(DefaultColor);
-         
-        MenuName.setText("Dashboard");
 
-    }//GEN-LAST:event_dashMousePressed
-
-    private void empMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_empMousePressed
+    private void sidebartechnicienMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebartechnicienMouseClicked
         // TODO add your handling code here:
-        dash.setBackground(DefaultColor);
-        emp.setBackground(ClickedColor);
-        tech.setBackground(DefaultColor);
-        tick.setBackground(DefaultColor);
-        MenuName.setText("Employé");
-    }//GEN-LAST:event_empMousePressed
+        sidebardash.setBackground(lightblue);
+        sidebartechnicien.setBackground(selected);
+        sidebaremploye.setBackground(lightblue);
+        sidebarticket.setBackground(lightblue);
+        mainPanel.removeAll();
+        mainPanel.add(technicienpanel);
+        mainPanel.repaint();
+        mainPanel.revalidate();
+        affichageJTable();
 
-    private void techMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_techMousePressed
-        // TODO add your handling code here:
-        dash.setBackground(DefaultColor);
-        emp.setBackground(DefaultColor);
-        tech.setBackground(ClickedColor);
-        tick.setBackground(DefaultColor);
         
-        MenuName.setText("Technicien");
-    }//GEN-LAST:event_techMousePressed
+    }//GEN-LAST:event_sidebartechnicienMouseClicked
+
+    private void sidebaremployeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebaremployeMouseClicked
+        // TODO add your handling code here:
+         sidebardash.setBackground(lightblue);
+        sidebartechnicien.setBackground(lightblue);
+        sidebaremploye.setBackground(selected);
+        sidebarticket.setBackground(lightblue);
+        mainPanel.removeAll();
+        mainPanel.add(employepanel);
+        mainPanel.repaint();
+        mainPanel.revalidate();
+        affichageemploye();
+    }//GEN-LAST:event_sidebaremployeMouseClicked
+
+    private void sidebarticketMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebarticketMouseClicked
+        // TODO add your handling code here:
+         sidebardash.setBackground(lightblue);
+        sidebartechnicien.setBackground(lightblue);
+        sidebaremploye.setBackground(lightblue);
+        sidebarticket.setBackground(selected);
+        mainPanel.removeAll();
+        mainPanel.add(ticketpanel);
+        mainPanel.repaint();
+        mainPanel.revalidate();
+        affichageticket();
+    }//GEN-LAST:event_sidebarticketMouseClicked
+
+    private void txtNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNameActionPerformed
+
+    private void txtnomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtnomActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtnomActionPerformed
+
+    private void txtprenomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtprenomActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtprenomActionPerformed
+
+    private void txtdepaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtdepaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtdepaActionPerformed
+
+    private void txtDepartementActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDepartementActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDepartementActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        insertemploye();
+        affichageemploye();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void ajouterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ajouterActionPerformed
+        // TODO add your handling code here:
+        insertTechInfo();
+        affichageJTable();
+        
+    }//GEN-LAST:event_ajouterActionPerformed
+
+    private void supprimerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supprimerActionPerformed
+        // TODO add your handling code here:
+      //affichageJTable();
+     deletetechnicien();
+
+    }//GEN-LAST:event_supprimerActionPerformed
+
+    private void jTable2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable2MouseClicked
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_jTable2MouseClicked
+
+    private void supprimer1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supprimer1ActionPerformed
+        // TODO add your handling code here:
+        updatetechnicien();
+    }//GEN-LAST:event_supprimer1ActionPerformed
+
+    private void supprimer2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supprimer2ActionPerformed
+        // TODO add your handling code here:
+        vidertechnicien();
+    }//GEN-LAST:event_supprimer2ActionPerformed
+
+    private void supprimer1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_supprimer1MouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_supprimer1MouseClicked
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        // TODO add your handling code here:
+        deleteemploye();
+        affichageemploye();
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+        updateemploye();
+        affichageemploye();
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        // TODO add your handling code here:
+        videremploye();
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void txtprioriteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtprioriteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtprioriteActionPerformed
+    //inserer un technicien
+    private void insertTechInfo() {
+        try (Connection cnx = Help_desk.getConnection()) {
+            // Vérifier si le nom d'utilisateur existe déjà
+            if (usernameExists(cnx, txtUsername.getText())) {
+                JOptionPane.showMessageDialog(null, "Le nom d'utilisateur '" + txtUsername.getText() + "' est déjà utilisé. Veuillez choisir un nom d'utilisateur différent.", "Nom d'utilisateur existant", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            // Insérer les informations du technicien
+            String insertQuery = "INSERT INTO technicien(Nom, Prenom, UserName, MotDePasse, Departement, N_Service, NumBureau, NumTel, Specialite) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            try (PreparedStatement insertStatement = cnx.prepareStatement(insertQuery)) {
+                // Paramètres d'insertion
+                insertStatement.setString(1, txtName.getText());
+                insertStatement.setString(2, txtPrenom.getText());
+                insertStatement.setString(3, txtUsername.getText());
+                insertStatement.setString(4, txtPass.getText());
+                insertStatement.setString(5, txtDepartement.getText());
+                insertStatement.setString(6, txtService.getText());
+                insertStatement.setString(7, txtBureau.getText());
+                insertStatement.setString(8, txtTelephone.getText());
+                insertStatement.setString(9, txtSpecialite.getText());
+
+                // Exécution de la requête d'insertion
+                insertStatement.executeUpdate();
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+      // fonction pour savoir si ce usernam deja exist
+    private boolean usernameExists(Connection connection, String username) throws SQLException {
+        String checkUsernameQuery = "SELECT COUNT(ID) FROM Technicien WHERE UserName=?";
+        try (PreparedStatement checkUsernameStatement = connection.prepareStatement(checkUsernameQuery)) {
+            checkUsernameStatement.setString(1, username);
+            ResultSet resultSet = checkUsernameStatement.executeQuery();
+            return resultSet.next() && resultSet.getInt(1) > 0;
+        }
+            }
+    //ajouter un employe
+     private void insertemploye() {
+        try (Connection cnx = Help_desk.getConnection()) {
+            // Vérifier si le nom d'utilisateur existe déjà
+            if (usernameExistant(cnx, txtuser.getText())) {
+                JOptionPane.showMessageDialog(null, "Le nom d'utilisateur '" + txtuser.getText() + "' est déjà utilisé. Veuillez choisir un nom d'utilisateur différent.", "Nom d'utilisateur existant", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            // Insérer les informations du technicien
+            String insertQuery = "INSERT INTO employe(Nom, Prenom, UserName, MotDePasse, Departement, N_Service, NumBureau, NumTel, Etage) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            try (PreparedStatement insertStatement = cnx.prepareStatement(insertQuery)) {
+                // Paramètres d'insertion
+                insertStatement.setString(1, txtnom.getText());
+                insertStatement.setString(2, txtprenom.getText());
+                insertStatement.setString(3, txtuser.getText());
+                insertStatement.setString(4, txtpass.getText());
+                insertStatement.setString(5, txtdepa.getText());
+                insertStatement.setString(6, txtservice.getText());
+                insertStatement.setString(7, txtbureau.getText());
+                insertStatement.setString(8, txttel.getText());
+                insertStatement.setString(9, txtetage.getText());
+
+                // Exécution de la requête d'insertion
+                insertStatement.executeUpdate();
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+      // fonction pour savoir si ce usernam deja exist
+    private boolean usernameExistant(Connection connection, String username) throws SQLException {
+        String checkUsernameQuery = "SELECT COUNT(ID) FROM employe WHERE UserName=?";
+        try (PreparedStatement checkUsernameStatement = connection.prepareStatement(checkUsernameQuery)) {
+            checkUsernameStatement.setString(1, username);
+            ResultSet resultSet = checkUsernameStatement.executeQuery();
+            return resultSet.next() && resultSet.getInt(1) > 0;
+        }
+            }
+  private void deletetechnicien() {
+    int selectedRow = jTable2.getSelectedRow();
+
+    try (Connection cnx = Help_desk.getConnection()) {
+        // Assuming "technicien" is the table name
+        String deleteQuery = "delete from technicien where ID =?";
+        String delete="delete from intervention where TechnicienID = ? ";
+
+        try (PreparedStatement preparedStatement = cnx.prepareStatement(deleteQuery)) {
+            // Assuming the ID is in the first column of your JTable
+            Object idObject = jTable2.getValueAt(selectedRow, 0);
+
+            if (idObject == null) {
+                JOptionPane.showMessageDialog(this, "Invalid ID in selected row.", "Error", JOptionPane.ERROR_MESSAGE);
+                return; // Invalid ID, exit the method
+            }
+
+            int id = Integer.parseInt(idObject.toString());
+            preparedStatement.setInt(1, id);
+            PreparedStatement ps =cnx.prepareStatement(delete);
+            ps.setInt(1, id);
+            
+            int rowsAffected = preparedStatement.executeUpdate();
+            ps.executeUpdate();
+            if (rowsAffected > 0) {
+                JOptionPane.showMessageDialog(this, "Record deleted successfully.", "Success", JOptionPane.INFORMATION_MESSAGE);
+                affichageJTable(); // Refresh the JTable after deletion
+            } else {
+                JOptionPane.showMessageDialog(this, "Failed to delete record.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    } catch (SQLException ex) {
+        ex.printStackTrace();
+        JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
+  private void deleteemploye() {
+    int selectedRow = jTable1.getSelectedRow();
+
+    try (Connection cnx = Help_desk.getConnection()) {
+        // Assuming "technicien" is the table name
+        String deleteQuery = "delete from employe where ID =?";
+        try (PreparedStatement preparedStatement = cnx.prepareStatement(deleteQuery)) {
+            // Assuming the ID is in the first column of your JTable
+            Object idObject = jTable1.getValueAt(selectedRow, 0);
+
+            if (idObject == null) {
+                JOptionPane.showMessageDialog(this, "Invalid ID in selected row.", "Error", JOptionPane.ERROR_MESSAGE);
+                return; // Invalid ID, exit the method
+            }
+
+            int id = Integer.parseInt(idObject.toString());
+            preparedStatement.setInt(1, id);
+            
+            int rowsAffected = preparedStatement.executeUpdate();
+            if (rowsAffected > 0) {
+                JOptionPane.showMessageDialog(this, "Record deleted successfully.", "Success", JOptionPane.INFORMATION_MESSAGE);
+                affichageJTable(); // Refresh the JTable after deletion
+            } else {
+                JOptionPane.showMessageDialog(this, "Failed to delete record.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    } catch (SQLException ex) {
+        ex.printStackTrace();
+        JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
+  private void updateemploye(){
+        Connection cnx = Help_desk.getConnection();
+               try {
+          String nom = txtnom.getText();
+          String prenom = txtprenom.getText();
+          String username = txtuser.getText();
+          String mdp = txtpass.getText();
+          String dprtmt = txtdepa.getText();
+          String ns = txtservice.getText();
+          String nb = txtbureau.getText();
+          String nmt = txttel.getText();
+          String sp = txtetage.getText();
+          //mettre a jour selon le username car il est unique
+           String sql = "UPDATE employe SET Nom=?, Prenom=?, UserName=?, MotDePasse=?, Departement=?, N_Service=?, NumBureau=?, NumTel=?, Etage=? WHERE UserName = ?";
+          PreparedStatement ps1 = cnx.prepareStatement(sql);
+          ps1.setString(1, nom);
+          ps1.setString(2, prenom);
+          ps1.setString(3, username);
+          ps1.setString(4, mdp);
+          ps1.setString(5, dprtmt);
+          ps1.setString(6, ns);
+          ps1.setString(7, nb);
+          ps1.setString(8, nmt);
+          ps1.setString(9, sp);
+          ps1.setString(10, username);
+          
+           int rowsAffected = ps1.executeUpdate();
+
+    if (rowsAffected > 0) {
+        System.out.println("mis a jour avec success.");
+        affichageJTable();
+    }
+   
+      } catch (SQLException sQLException) {
+      }
+           
+    }
+  
+  private void updatetechnicien(){
+        Connection cnx = Help_desk.getConnection();
+               try {
+          String nom = txtName.getText();
+          String prenom = txtPrenom.getText();
+          String username = txtUsername.getText();
+          String mdp = txtPass.getText();
+          String dprtmt = txtDepartement.getText();
+          String ns = txtService.getText();
+          String nb = txtBureau.getText();
+          String nmt = txtTelephone.getText();
+          String sp = txtSpecialite.getText();
+           String sql = "UPDATE technicien SET Nom=?, Prenom=?, UserName=?, MotDePasse=?, Departement=?, N_Service=?, NumBureau=?, NumTel=?, Specialite=? WHERE UserName = ?";
+          PreparedStatement ps1 = cnx.prepareStatement(sql);
+          ps1.setString(1, nom);
+          ps1.setString(2, prenom);
+          ps1.setString(3, username);
+          ps1.setString(4, mdp);
+          ps1.setString(5, dprtmt);
+          ps1.setString(6, ns);
+          ps1.setString(7, nb);
+          ps1.setString(8, nmt);
+          ps1.setString(9, sp);
+          ps1.setString(10, username);
+          
+           int rowsAffected = ps1.executeUpdate();
+
+    if (rowsAffected > 0) {
+        System.out.println("Update successful.");
+        affichageJTable();
+    }
+   
+      } catch (SQLException sQLException) {
+      }
+           
+    }
+  //nombre total de technicien
+  private void technicien(){
+      
+      try {
+          Connection cnx = Help_desk.getConnection();
+          String str = "select count(*) as NTEC from technicien";
+          PreparedStatement StatementNTEC = cnx.prepareStatement(str);
+          ResultSet rsntec = StatementNTEC.executeQuery();
+          
+          if (rsntec.next()) {
+              int count = rsntec.getInt("NTEC");
+              nombretechnicien.setText(String.valueOf(count));
+              
+          }
+      } catch (SQLException sQLException) {
+      }
+  }
+  //nombre totale de ticket resolut
+   private void ticketresolut(){
+      
+      try {
+          Connection cnx = Help_desk.getConnection();
+          String str = "select count(TicketID)as NTR from Ticket where Statut ='résolu'";
+          PreparedStatement StatementNTEC = cnx.prepareStatement(str);
+          ResultSet rsntec = StatementNTEC.executeQuery();
+          
+          if (rsntec.next()) {
+              int count = rsntec.getInt("NTR");
+              ticketresolut.setText(String.valueOf(count));
+              
+          }
+      } catch (SQLException sQLException) {
+      }
+  }
+     //nombre totale de ticket 
+  private void ticket(){
+      
+      try {
+          Connection cnx = Help_desk.getConnection();
+          String str = "select count(*) as NTICK from ticket";
+          PreparedStatement StatementNTEC = cnx.prepareStatement(str);
+          ResultSet rsntec = StatementNTEC.executeQuery();
+          
+          if (rsntec.next()) {
+              int count = rsntec.getInt("NTICK");
+              nombreticket.setText(String.valueOf(count));
+              
+          }
+      } catch (SQLException sQLException) {
+      }
+  }
+    //nombre totale d'employe
+   private void nbremploye(){
+      
+      try {
+          Connection cnx = Help_desk.getConnection();
+          String str = "select count(*) as NE from employe";
+          PreparedStatement StatementNTEC = cnx.prepareStatement(str);
+          ResultSet rsntec = StatementNTEC.executeQuery();
+          
+          if (rsntec.next()) {
+              int count = rsntec.getInt("NE");
+              nombreemploye.setText(String.valueOf(count));
+              
+          }
+      } catch (SQLException sQLException) {
+      }
+  }
+  private void vidertechnicien() {
+        txtName.setText("");
+        txtPrenom.setText("");
+        txtUsername.setText("");
+        txtPass.setText("");
+        txtDepartement.setText("");
+        txtService.setText("");
+        txtBureau.setText("");
+        txtTelephone.setText("");
+        txtSpecialite.setText("");
+    }
+   private void videremploye() {
+        txtnom.setText("");
+        txtprenom.setText("");
+        txtuser.setText("");
+        txtPass.setText("");
+        txtdepa.setText("");
+        txtservice.setText("");
+        txtbureau.setText("");
+        txttel.setText("");
+        txtetage.setText("");
+    }
+
+  
+  public void affichageJTable() {
+        try (Connection cnx = Help_desk.getConnection()) {
+            // Requête pour récupérer les données des techniciens
+            String selectQuery = "SELECT ID, Nom, Prenom, UserName,MotDePasse, Departement, N_Service, NumBureau, NumTel, Specialite FROM Technicien";
+            try (PreparedStatement preparedStatement = cnx.prepareStatement(selectQuery);
+                 ResultSet resultSet = preparedStatement.executeQuery()) {
+
+                // Création du modèle de tableau
+                DefaultTableModel model = new DefaultTableModel();
+                model.addColumn("ID");
+                model.addColumn("Nom");
+                model.addColumn("Prenom");
+                model.addColumn("UserName");
+                model.addColumn("MotDePasse");
+                model.addColumn("Departement");
+                model.addColumn("N_Service");
+                model.addColumn("NumBureau");
+                model.addColumn("NumTel");
+                model.addColumn("Specialite");
+
+                // Remplissage du modèle avec les données de la base de données
+                while (resultSet.next()) {
+                 Object[] row = new Object[10];
+                  for (int i = 0; i < 10; i++) {
+                    Object value = resultSet.getObject(i + 1);
+                       row[i] = (value != null) ? value : "";
+    }
+                         model.addRow(row);
+
+        }       
+
+
+              // Appliquer le modèle à la JTable jTable2
+                jTable2.setModel(model);
+
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+  //afficher les colonnes du table employe
+  public void affichageemploye() {
+        try (Connection cnx = Help_desk.getConnection()) {
+            // Requête pour récupérer les données des techniciens
+            String selectQuery = "SELECT ID, Nom, Prenom, UserName,MotDePasse, Departement, N_Service, NumBureau, NumTel, Etage FROM employe";
+            try (PreparedStatement preparedStatement = cnx.prepareStatement(selectQuery);
+                 ResultSet resultSet = preparedStatement.executeQuery()) {
+
+                // Création du modèle de tableau
+                DefaultTableModel model = new DefaultTableModel();
+                model.addColumn("ID");
+                model.addColumn("Nom");
+                model.addColumn("Prenom");
+                model.addColumn("UserName");
+                model.addColumn("MotDePasse");
+                model.addColumn("Departement");
+                model.addColumn("N_Service");
+                model.addColumn("NumBureau");
+                model.addColumn("NumTel");
+                model.addColumn("Etage");
+
+                // Remplissage du modèle avec les données de la base de données
+                while (resultSet.next()) {
+                 Object[] row = new Object[10];
+                  for (int i = 0; i < 10; i++) {
+                    Object value = resultSet.getObject(i + 1);
+                       row[i] = (value != null) ? value : "";
+    }
+                         model.addRow(row);
+
+        }       
+
+
+              // Appliquer le modèle à la JTable1
+                jTable1.setModel(model);
+
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+   public void affichageticket() {
+        try (Connection cnx = Help_desk.getConnection()) {
+            // Requête pour récupérer les données des techniciens
+            String selectQuery = "SELECT TicketID, Description, CategorieID, EmployeID, DateOuverture, DateCloture, Statut, Priorite FROM ticket";
+            try (PreparedStatement preparedStatement = cnx.prepareStatement(selectQuery);
+                 ResultSet resultSet = preparedStatement.executeQuery()) {
+
+                // Création du modèle de tableau
+                DefaultTableModel model = new DefaultTableModel();
+                model.addColumn("TicketID");
+                model.addColumn("Description");
+                model.addColumn("CategorieID");               
+                model.addColumn("EmployeID");
+                model.addColumn("DateOuverture");
+                model.addColumn("DateCloture");
+                model.addColumn("Statut");
+                model.addColumn("Priorite");
+
+                // Remplissage du modèle avec les données de la base de données
+                while (resultSet.next()) {
+                 Object[] row = new Object[8];
+                  for (int i = 0; i < 8; i++) {
+                    Object value = resultSet.getObject(i + 1);
+                       row[i] = (value != null) ? value : "";
+    }
+                         model.addRow(row);
+
+        }       
+
+
+              // Appliquer le modèle à la JTable1
+                jTable3.setModel(model);
+
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+   //selection technicien
+    private void selection(){
+    jTable2.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+            
+            public void valueChanged(ListSelectionEvent e) {
+              
+                int selectedRow = jTable2.getSelectedRow();
+                if (selectedRow != -1) {
+                    
+                    
+                    String nom = (String) jTable2.getValueAt(selectedRow, 1);
+                    String prenom = (String) jTable2.getValueAt(selectedRow, 2);
+                    String username = (String) jTable2.getValueAt(selectedRow, 3);
+                    String mdp = (String) jTable2.getValueAt(selectedRow, 4);
+                    String dprtmt = (String) jTable2.getValueAt(selectedRow, 5);
+                    String ns = (String) jTable2.getValueAt(selectedRow, 6);
+                    String nb = (String) jTable2.getValueAt(selectedRow, 7);
+                    String nmt = (String) jTable2.getValueAt(selectedRow, 8);
+                    String sp = (String) jTable2.getValueAt(selectedRow, 9);
+
+                    txtName.setText(nom);
+                    txtPrenom.setText(prenom);
+                    txtUsername.setText(username);
+                    txtPass.setText(mdp);
+                    txtDepartement.setText(dprtmt);
+                    txtService.setText(ns);
+                    txtBureau.setText(nb);
+                    txtTelephone.setText(nmt);
+                    txtSpecialite.setText(sp);
+                    
+
+                    
+                }
+            }
+        });
+    }
+   private void selectionemploye(){
+   jTable1.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+            
+            public void valueChanged(ListSelectionEvent e) {
+              
+                int selectedRow = jTable1.getSelectedRow();
+                if (selectedRow != -1) {
+                    
+                    
+                    String nom = (String) jTable1.getValueAt(selectedRow, 1);
+                    String prenom = (String) jTable1.getValueAt(selectedRow, 2);
+                    String username = (String) jTable1.getValueAt(selectedRow, 3);
+                    String mdp = (String) jTable1.getValueAt(selectedRow, 4);
+                    String dprtmt = (String) jTable1.getValueAt(selectedRow, 5);
+                    String ns = (String) jTable1.getValueAt(selectedRow, 6);
+                    String nb = (String) jTable1.getValueAt(selectedRow, 7);
+                    String nmt = (String) jTable1.getValueAt(selectedRow, 8);
+                    String sp = (String) jTable1.getValueAt(selectedRow, 9);
+
+                    txtnom.setText(nom);
+                    txtprenom.setText(prenom);
+                    txtuser.setText(username);
+                    txtpass.setText(mdp);
+                    txtdepa.setText(dprtmt);
+                    txtservice.setText(ns);
+                    txtbureau.setText(nb);
+                    txttel.setText(nmt);
+                    txtetage.setText(sp);
+                    
+
+                    
+                }
+            }
+        });
+   
+   }
+
+      
+  private void selectionticket(){
+    jTable3.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+            
+            public void valueChanged(ListSelectionEvent e) {
+              
+                int selectedRow = jTable3.getSelectedRow();
+                if (selectedRow != -1) {
+                    
+                    
+                  String description =(String) jTable3.getValueAt(selectedRow, 1);
+                  String cat=(String) jTable3.getValueAt(selectedRow, 2);
+                  txtdescription.setText(description);
+               
+                  
+                  
+                 
+                    
+
+                    
+                }
+            }
+        });
+
+  }
     
-    private void dashMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_dashMouseClicked
-        // TODO add your handling code here:
-         dashboard Dash = new dashboard();
-        jDesktopPanel.removeAll();
-        jDesktopPanel.add(Dash);
-        Dash.setVisible(true);
-       
-        
-       
-        
-        
-    }//GEN-LAST:event_dashMouseClicked
-
-    private void tickMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tickMousePressed
-        // TODO add your handling code here:
-        dash.setBackground(DefaultColor);
-        emp.setBackground(DefaultColor);
-        tech.setBackground(DefaultColor);
-        tick.setBackground(ClickedColor);
-
-        MenuName.setText("Tickets");
-    }//GEN-LAST:event_tickMousePressed
-
-    private void jLabel2MousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MousePressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jLabel2MousePressed
+    private void initializedash(){
+        mainPanel.removeAll();
+        mainPanel.add(dashboardpanel);
+        mainPanel.repaint();
+        mainPanel.revalidate();
+        sidebardash.setBackground(selected);
+        sidebartechnicien.setBackground(lightblue);
+        sidebaremploye.setBackground(lightblue);
+        sidebarticket.setBackground(lightblue);
+    }
 
     /**
      * @param args the command line arguments
@@ -396,19 +1796,102 @@ public class AdminForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel MenuName;
-    private javax.swing.JPanel dash;
-    private javax.swing.JPanel emp;
-    private javax.swing.JDesktopPane jDesktopPanel;
+    private javax.swing.JPanel SideBar;
+    private javax.swing.JButton ajouter;
+    private javax.swing.JPanel dashboardpanel;
+    private javax.swing.JPanel employepanel;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButton7;
+    private javax.swing.JButton jButton8;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel24;
+    private javax.swing.JLabel jLabel25;
+    private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel31;
+    private javax.swing.JLabel jLabel32;
+    private javax.swing.JLabel jLabel33;
+    private javax.swing.JLabel jLabel34;
+    private javax.swing.JLabel jLabel35;
+    private javax.swing.JLabel jLabel36;
+    private javax.swing.JLabel jLabel37;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel tech;
-    private javax.swing.JPanel tick;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTable jTable2;
+    private javax.swing.JTable jTable3;
+    private javax.swing.JPanel mainPanel;
+    private javax.swing.JLabel nombreemploye;
+    private javax.swing.JLabel nombretechnicien;
+    private javax.swing.JLabel nombreticket;
+    private javax.swing.JPanel sidebardash;
+    private javax.swing.JPanel sidebaremploye;
+    private javax.swing.JPanel sidebartechnicien;
+    private javax.swing.JPanel sidebarticket;
+    private javax.swing.JButton supprimer;
+    private javax.swing.JButton supprimer1;
+    private javax.swing.JButton supprimer2;
+    private javax.swing.JPanel technicienpanel;
+    private javax.swing.JPanel ticketpanel;
+    private javax.swing.JLabel ticketresolut;
+    private javax.swing.JTextField txtBureau;
+    private javax.swing.JTextField txtDepartement;
+    private javax.swing.JTextField txtName;
+    private javax.swing.JPasswordField txtPass;
+    private javax.swing.JTextField txtPrenom;
+    private javax.swing.JTextField txtService;
+    private javax.swing.JTextField txtSpecialite;
+    private javax.swing.JTextField txtTelephone;
+    private javax.swing.JTextField txtUsername;
+    private javax.swing.JTextField txtbureau;
+    private javax.swing.JComboBox<String> txtcategorie;
+    private javax.swing.JTextField txtdepa;
+    private javax.swing.JTextField txtdescription;
+    private javax.swing.JTextField txtemploye;
+    private javax.swing.JTextField txtetage;
+    private com.toedter.calendar.JDateChooser txtferme;
+    private javax.swing.JTextField txtnom;
+    private com.toedter.calendar.JDateChooser txtouvert;
+    private javax.swing.JPasswordField txtpass;
+    private javax.swing.JTextField txtprenom;
+    private javax.swing.JComboBox<String> txtpriorite;
+    private javax.swing.JTextField txtservice;
+    private javax.swing.JComboBox<String> txtstatut;
+    private javax.swing.JTextField txttel;
+    private javax.swing.JTextField txtuser;
     // End of variables declaration//GEN-END:variables
 }

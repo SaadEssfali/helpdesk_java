@@ -119,10 +119,13 @@ public class Loginpage extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-         ConnexionAPPlication();
+        if(connexionadmin()); 
+        else
+        ConnexionAPPlication();
+         
         
     }//GEN-LAST:event_jButton1ActionPerformed
-
+    
     private void ConnexionAPPlication(){
         try {
             
@@ -159,6 +162,19 @@ public class Loginpage extends javax.swing.JFrame {
         }
     
     
+    }
+    private boolean connexionadmin(){
+        boolean var = false;
+        if ("admin".equals(txtUsername.getText()) && "admin".equals(new String(txtPassword.getPassword()))) {
+                    // Affichage du formulaire d'administrateur
+                    AdminForm adminForm = new AdminForm();
+                    adminForm.setVisible(true);
+                    var = true;
+
+                    // Fermeture du formulaire actuel
+                    dispose();
+                }         
+        return var;
     }
     
     

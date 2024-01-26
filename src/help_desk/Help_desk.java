@@ -14,9 +14,10 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 public class Help_desk {
     
-      private final static String URL="jdbc:mysql://localhost:3306/helpdesk_db";
+     private final static String URL = "jdbc:mysql://localhost:3307/helpdesk_db";
+
     private final static String USER="root";
-    private final static String PASSWORD="1958";
+    private final static String PASSWORD="root";
      public static Connection getConnection(){
         Connection cnx=null;
         try{
@@ -36,13 +37,15 @@ public class Help_desk {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+        getConnection();
          FlatLightLaf.setup();
         //new Employe().setVisible(true);
-        /* Loginpage login = new Loginpage(); 
+         Loginpage login = new Loginpage(); 
          login.setLocationRelativeTo(null);
-         login.setVisible(true);*/
-        AdminForm adminform = new AdminForm();
-        adminform.setVisible(true);
+         login.setVisible(true);
+       
+       
+        
                 
                 
                 
