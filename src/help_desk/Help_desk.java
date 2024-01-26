@@ -39,9 +39,31 @@ public class Help_desk {
         // TODO code application logic here
          FlatLightLaf.setup();
         //new Employe().setVisible(true);
-        Loginpage login = new Loginpage(); 
+        /* Loginpage login = new Loginpage(); 
          login.setLocationRelativeTo(null);
-         login.setVisible(true);
+         login.setVisible(true);*/
+        AdminForm adminform = new AdminForm();
+        adminform.setVisible(true);
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
     }
     
 }
