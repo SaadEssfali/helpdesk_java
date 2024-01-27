@@ -119,52 +119,90 @@ public class Loginpage extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        if(connexionadmin()); 
-        else
-        ConnexionAPPlication();
+                
+       
+     
+ if(connexionadmin()); 
+ else ConnexionAPPlication();
+         
          
         
     }//GEN-LAST:event_jButton1ActionPerformed
     
-    private void ConnexionAPPlication(){
-        try {
-            
-            String strQuery="select * from Employe where UserName = ? and MotDePasse = ?";
-            PreparedStatement query =cnx.prepareStatement(strQuery);
-            query.setString(1,txtUsername.getText());
-            query.setString(2,txtPassword.getText());
-            
-            ResultSet rs=query.executeQuery();
-            
-            if(rs.next()){
-                System.out.print("Bonjour");
+private void ConnexionAPPlication() {
+    try {
+        String empQuery = "select * from Employe where UserName = ? and MotDePasse = ?";
+        String techQuery = "select * from technicien where UserName = ? and MotDePasse = ?";
+
+        try (PreparedStatement empStmt = cnx.prepareStatement(empQuery)) {
+            empStmt.setString(1, txtUsername.getText());
+            empStmt.setString(2, txtPassword.getText());
+
+            ResultSet empRs = empStmt.executeQuery();
+
+            if (empRs.next()) {
+                System.out.println("Bonjour (Employe)");
+
                 try {
-                    EmployeInfo.id = rs.getInt("ID");
-                    EmployeInfo.nom = rs.getString("Nom");
-                    EmployeInfo.prenom = rs.getString("Prenom");
-                    EmployeInfo.departement = rs.getString("Departement");
-                    EmployeInfo.service = rs.getString("N_Service");
-                    EmployeInfo.numtel = rs.getString("NumTel");
-                    EmployeInfo.numbureau = rs.getString("NumBureau");
-                    EmployeInfo.etage = rs.getInt("Etage");
+                    EmployeInfo.id = empRs.getInt("ID");
+                    EmployeInfo.nom = empRs.getString("Nom");
+                    EmployeInfo.prenom = empRs.getString("Prenom");
+                    EmployeInfo.departement = empRs.getString("Departement");
+                    EmployeInfo.service = empRs.getString("N_Service");
+                    EmployeInfo.numtel = empRs.getString("NumTel");
+                    EmployeInfo.numbureau = empRs.getString("NumBureau");
+                    EmployeInfo.etage = empRs.getInt("Etage");
                     this.setVisible(false);
-                } catch (SQLException sQLException) {
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
                 }
-                Employe employeform = new Employe();
-                employeform.setLocationRelativeTo(null);
-                employeform.setVisible(true);
-               
-                
+
+                Employe employeForm = new Employe();
+                employeForm.setLocationRelativeTo(null);
+                employeForm.setVisible(true);
+
+                return;
             }
-            else{
-            JOptionPane.showMessageDialog(null, "Nom d'utilisateur ou mot de passe incorrect. Veuillez réessayer.", "Erreur", JOptionPane.ERROR_MESSAGE);}
-            rs.close();
-        } catch (SQLException ex) {
-            Logger.getLogger(Loginpage.class.getName()).log(Level.SEVERE, null, ex);
         }
-    
-    
+
+        try (PreparedStatement techStmt = cnx.prepareStatement(techQuery)) {
+            techStmt.setString(1, txtUsername.getText());
+            techStmt.setString(2, txtPassword.getText());
+
+            ResultSet techRs = techStmt.executeQuery();
+
+            if (techRs.next()) {
+                System.out.println("Bonjour (Technicien)");
+
+                try {
+                    TechnicienInfo.id = techRs.getInt("ID");
+                    TechnicienInfo.nom = techRs.getString("Nom");
+                    TechnicienInfo.prenom = techRs.getString("Prenom");
+                    TechnicienInfo.departement = techRs.getString("Departement");
+                    TechnicienInfo.service = techRs.getString("N_Service");
+                    TechnicienInfo.numtel = techRs.getString("NumTel");
+                    TechnicienInfo.numbureau = techRs.getString("NumBureau");
+                    TechnicienInfo.specialite = techRs.getString("Specialite");
+                    this.setVisible(false);
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                }
+
+                TechnicienForm techForm = new TechnicienForm();
+                techForm.setLocationRelativeTo(null);
+                techForm.setVisible(true);
+
+                return;
+            }
+        }
+
+        JOptionPane.showMessageDialog(null, "Nom d'utilisateur ou mot de passe incorrect. Veuillez réessayer.", "Erreur", JOptionPane.ERROR_MESSAGE);
+
+    } catch (SQLException ex) {
+        ex.printStackTrace();
     }
+}
+
     private boolean connexionadmin(){
         boolean var = false;
         if ("admin".equals(txtUsername.getText()) && "admin".equals(new String(txtPassword.getPassword()))) {
