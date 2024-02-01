@@ -1385,13 +1385,9 @@
                               </Group>
                               <Group type="102" alignment="1" attributes="0">
                                   <Component id="jLabel36" min="-2" pref="115" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="jCalendar1" min="-2" pref="189" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="72" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="267" max="-2" attributes="0"/>
                                   <Component id="jLabel37" min="-2" pref="86" max="-2" attributes="0"/>
-                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                  <Component id="jCalendar2" min="-2" pref="189" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="258" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="465" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                       </Group>
@@ -1443,15 +1439,11 @@
                               </Group>
                           </Group>
                           <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Group type="103" groupAlignment="1" attributes="0">
-                                  <Component id="jLabel36" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jLabel37" alignment="0" min="-2" max="-2" attributes="0"/>
-                              </Group>
-                              <Component id="jCalendar1" min="-2" pref="24" max="-2" attributes="0"/>
-                              <Component id="jCalendar2" alignment="0" pref="0" max="32767" attributes="0"/>
+                          <Group type="103" groupAlignment="1" attributes="0">
+                              <Component id="jLabel36" min="-2" max="-2" attributes="0"/>
+                              <Component id="jLabel37" alignment="0" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="42" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jButton6" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
                               <Component id="jButton7" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
@@ -1644,10 +1636,6 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Vider"/>
                   </Properties>
-                </Component>
-                <Component class="com.toedter.calendar.JCalendar" name="jCalendar1">
-                </Component>
-                <Component class="com.toedter.calendar.JCalendar" name="jCalendar2">
                 </Component>
               </SubComponents>
             </Container>
