@@ -5,6 +5,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 
 
@@ -31,6 +33,7 @@ public class TechnicienForm extends javax.swing.JFrame {
        cnx = Help_desk.getConnection(); 
        dashinfo();
         affichage();
+        selection();
        
          
       jLabel7.setText(String.valueOf(TechnicienInfo.id));
@@ -50,17 +53,17 @@ public class TechnicienForm extends javax.swing.JFrame {
          try {
       
         DefaultTableModel model = new DefaultTableModel(new String[]{"TicketID", "Description", "EmployeID", "Statut", "Priorite"}, 0);
-        String data[] = new String[6];
+        String data[] = new String[5];
         PreparedStatement ps = cnx.prepareStatement("select * from ticket");
 
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
-            data[0] = rs.getString("num_ab");
-            data[1] = rs.getString("num_compteur");
-            data[2] = rs.getString("type_compteur");
-            data[3] = rs.getString("adresse");
-            data[4] = rs.getString("ville");
-            data[5] = rs.getString("code_client");
+            data[0] = rs.getString("TicketID");
+            data[1] = rs.getString("Description");
+            data[2] = rs.getString("EmployeID");
+            data[3] = rs.getString("Statut");
+            data[4] = rs.getString("Priorite");
+          
             model.addRow(data);
         }
         jTable2.setModel(model);
@@ -68,6 +71,31 @@ public class TechnicienForm extends javax.swing.JFrame {
        
         }
     
+    }
+         
+          private void selection(){
+    jTable2.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+            
+            public void valueChanged(ListSelectionEvent e) {
+              
+                int selectedRow = jTable2.getSelectedRow();
+                if (selectedRow != -1) {
+                    
+                    String TicketID = (String) jTable2.getValueAt(selectedRow, 0);
+                    String Description = (String) jTable2.getValueAt(selectedRow, 1);
+                    String EmployeID = (String) jTable2.getValueAt(selectedRow, 2);
+                    String Statut = (String) jTable2.getValueAt(selectedRow, 3);
+                    String Priorite = (String) jTable2.getValueAt(selectedRow, 4);
+
+                    jTextField1.setText(TicketID);
+                    jTextField2.setText(Description);
+                    jTextField3.setText(EmployeID);
+                    jTextField4.setText(Priorite);
+                    jComboBox1.setSelectedItem(Statut);
+                    
+                }
+            }
+        });
     }
 
        
@@ -261,6 +289,8 @@ public class TechnicienForm extends javax.swing.JFrame {
                 .addGap(19, 19, 19))
         );
 
+        jTabbedPane2.setForeground(new java.awt.Color(242, 242, 242));
+
         jPanel4.setBackground(new java.awt.Color(204, 0, 153));
         jPanel4.setPreferredSize(new java.awt.Dimension(248, 99));
 
@@ -389,7 +419,7 @@ public class TechnicienForm extends javax.swing.JFrame {
                 .addContainerGap(180, Short.MAX_VALUE))
         );
 
-        jTabbedPane2.addTab("tab2", jPanel9);
+        jTabbedPane2.addTab("Dashboard        ", jPanel9);
 
         jPanel13.setBackground(new java.awt.Color(0, 51, 153));
 
@@ -578,7 +608,7 @@ public class TechnicienForm extends javax.swing.JFrame {
 
         jLabel17.setText("Employe ID");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "En cours", "ouvert", "ferme", "resolu" }));
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -591,6 +621,7 @@ public class TechnicienForm extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable2.setUpdateSelectionOnSort(false);
         jScrollPane2.setViewportView(jTable2);
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
@@ -609,7 +640,7 @@ public class TechnicienForm extends javax.swing.JFrame {
                     .addGroup(jPanel11Layout.createSequentialGroup()
                         .addGap(5, 5, 5)
                         .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
                 .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel17, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -662,14 +693,14 @@ public class TechnicienForm extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(panel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jTabbedPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 700, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(jTabbedPane2)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(panel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jTabbedPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 601, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
