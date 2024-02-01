@@ -17,7 +17,7 @@ public class Help_desk {
      private final static String URL = "jdbc:mysql://localhost:3306/helpdesk_db";
 
     private final static String USER="root";
-    private final static String PASSWORD="Soufiane2003";
+    private final static String PASSWORD="1958";
      public static Connection getConnection(){
         Connection cnx=null;
         try{
