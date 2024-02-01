@@ -322,6 +322,8 @@ public class AdminForm extends javax.swing.JFrame {
 
         jLabel2.setText("Nombre Totale de Techniciens");
 
+        nombretechnicien.setBackground(new java.awt.Color(255, 255, 255));
+        nombretechnicien.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
         nombretechnicien.setText("jLabel27");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -333,7 +335,7 @@ public class AdminForm extends javax.swing.JFrame {
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(38, 38, 38))
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(100, 100, 100)
+                .addGap(94, 94, 94)
                 .addComponent(nombretechnicien)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -342,17 +344,19 @@ public class AdminForm extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(21, 21, 21)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(29, 29, 29)
                 .addComponent(nombretechnicien)
-                .addContainerGap(96, Short.MAX_VALUE))
+                .addContainerGap(79, Short.MAX_VALUE))
         );
 
-        jPanel4.setBackground(new java.awt.Color(0, 153, 0));
+        jPanel4.setBackground(new java.awt.Color(0, 153, 153));
         jPanel4.setPreferredSize(new java.awt.Dimension(253, 180));
 
         jLabel3.setText("Nombre de Tickets Resolus");
         jLabel3.setPreferredSize(new java.awt.Dimension(162, 16));
 
+        ticketresolut.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
+        ticketresolut.setForeground(new java.awt.Color(255, 255, 255));
         ticketresolut.setText("jLabel28");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -376,15 +380,18 @@ public class AdminForm extends javax.swing.JFrame {
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32)
                 .addComponent(ticketresolut)
-                .addContainerGap(90, Short.MAX_VALUE))
+                .addContainerGap(81, Short.MAX_VALUE))
         );
 
-        jPanel5.setBackground(new java.awt.Color(255, 102, 0));
+        jPanel5.setBackground(new java.awt.Color(255, 153, 0));
         jPanel5.setPreferredSize(new java.awt.Dimension(253, 180));
 
         jLabel25.setText("Nombre de Tickets ");
         jLabel25.setPreferredSize(new java.awt.Dimension(162, 16));
 
+        nombreticket.setBackground(new java.awt.Color(255, 255, 255));
+        nombreticket.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
+        nombreticket.setForeground(new java.awt.Color(255, 255, 255));
         nombreticket.setText("jLabel29");
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
@@ -392,31 +399,32 @@ public class AdminForm extends javax.swing.JFrame {
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGap(50, 50, 50)
-                        .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGap(88, 88, 88)
-                        .addComponent(nombreticket, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(41, Short.MAX_VALUE))
+                .addGap(86, 86, 86)
+                .addComponent(nombreticket, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                .addContainerGap(68, Short.MAX_VALUE)
+                .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(23, 23, 23))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGap(23, 23, 23)
+                .addGap(26, 26, 26)
                 .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
+                .addGap(40, 40, 40)
                 .addComponent(nombreticket)
-                .addContainerGap(97, Short.MAX_VALUE))
+                .addContainerGap(73, Short.MAX_VALUE))
         );
 
-        jPanel6.setBackground(new java.awt.Color(51, 255, 255));
+        jPanel6.setBackground(new java.awt.Color(102, 0, 102));
         jPanel6.setPreferredSize(new java.awt.Dimension(253, 180));
 
         jLabel26.setText("Nombre Totale d'employé");
         jLabel26.setPreferredSize(new java.awt.Dimension(162, 16));
 
+        nombreemploye.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
+        nombreemploye.setForeground(new java.awt.Color(255, 255, 255));
         nombreemploye.setText("jLabel30");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -439,7 +447,7 @@ public class AdminForm extends javax.swing.JFrame {
                 .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(26, 26, 26)
                 .addComponent(nombreemploye)
-                .addContainerGap(96, Short.MAX_VALUE))
+                .addContainerGap(87, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout dashboardpanelLayout = new javax.swing.GroupLayout(dashboardpanel);
@@ -468,7 +476,7 @@ public class AdminForm extends javax.swing.JFrame {
                 .addGroup(dashboardpanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(106, Short.MAX_VALUE))
+                .addContainerGap(97, Short.MAX_VALUE))
         );
 
         mainPanel.add(dashboardpanel, "card2");
@@ -1077,52 +1085,6 @@ public class AdminForm extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
-        // TODO add your handling code here:
-        initializedash();
-    }//GEN-LAST:event_jLabel1MouseClicked
-
-
-    private void sidebartechnicienMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebartechnicienMouseClicked
-        // TODO add your handling code here:
-        sidebardash.setBackground(lightblue);
-        sidebartechnicien.setBackground(selected);
-        sidebaremploye.setBackground(lightblue);
-        sidebarticket.setBackground(lightblue);
-        mainPanel.removeAll();
-        mainPanel.add(technicienpanel);
-        mainPanel.repaint();
-        mainPanel.revalidate();
-        affichageJTable();
-
-        
-    }//GEN-LAST:event_sidebartechnicienMouseClicked
-
-    private void sidebaremployeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebaremployeMouseClicked
-        // TODO add your handling code here:
-         sidebardash.setBackground(lightblue);
-        sidebartechnicien.setBackground(lightblue);
-        sidebaremploye.setBackground(selected);
-        sidebarticket.setBackground(lightblue);
-        mainPanel.removeAll();
-        mainPanel.add(employepanel);
-        mainPanel.repaint();
-        mainPanel.revalidate();
-        affichageemploye();
-    }//GEN-LAST:event_sidebaremployeMouseClicked
-
-    private void sidebarticketMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebarticketMouseClicked
-        // TODO add your handling code here:
-         sidebardash.setBackground(lightblue);
-        sidebartechnicien.setBackground(lightblue);
-        sidebaremploye.setBackground(lightblue);
-        sidebarticket.setBackground(selected);
-        mainPanel.removeAll();
-        mainPanel.add(ticketpanel);
-        mainPanel.repaint();
-        mainPanel.revalidate();
-        affichageticket();
-    }//GEN-LAST:event_sidebarticketMouseClicked
 
     private void txtNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNameActionPerformed
         // TODO add your handling code here:
@@ -1203,6 +1165,50 @@ public class AdminForm extends javax.swing.JFrame {
     private void txtprioriteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtprioriteActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtprioriteActionPerformed
+
+    private void sidebarticketMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebarticketMouseClicked
+        // TODO add your handling code here:
+        sidebardash.setBackground(lightblue);
+        sidebartechnicien.setBackground(lightblue);
+        sidebaremploye.setBackground(lightblue);
+        sidebarticket.setBackground(selected);
+        mainPanel.removeAll();
+        mainPanel.add(ticketpanel);
+        mainPanel.repaint();
+        mainPanel.revalidate();
+        affichageticket();
+    }//GEN-LAST:event_sidebarticketMouseClicked
+
+    private void sidebaremployeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebaremployeMouseClicked
+        // TODO add your handling code here:
+        sidebardash.setBackground(lightblue);
+        sidebartechnicien.setBackground(lightblue);
+        sidebaremploye.setBackground(selected);
+        sidebarticket.setBackground(lightblue);
+        mainPanel.removeAll();
+        mainPanel.add(employepanel);
+        mainPanel.repaint();
+        mainPanel.revalidate();
+        affichageemploye();
+    }//GEN-LAST:event_sidebaremployeMouseClicked
+
+    private void sidebartechnicienMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sidebartechnicienMouseClicked
+        // TODO add your handling code here:
+        sidebardash.setBackground(lightblue);
+        sidebartechnicien.setBackground(selected);
+        sidebaremploye.setBackground(lightblue);
+        sidebarticket.setBackground(lightblue);
+        mainPanel.removeAll();
+        mainPanel.add(technicienpanel);
+        mainPanel.repaint();
+        mainPanel.revalidate();
+        affichageJTable();
+    }//GEN-LAST:event_sidebartechnicienMouseClicked
+
+    private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
+        // TODO add your handling code here:
+        initializedash();
+    }//GEN-LAST:event_jLabel1MouseClicked
     //inserer un technicien
     private void insertTechInfo() {
         try (Connection cnx = Help_desk.getConnection()) {
