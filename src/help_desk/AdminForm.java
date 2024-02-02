@@ -1768,7 +1768,7 @@ try {
    
    }
 
-      
+      private static String IDticket;
   private void selectionticket(){
     jTable3.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
             
@@ -1781,6 +1781,7 @@ try {
                   String description =(String) jTable3.getValueAt(selectedRow, 1);
   
                   txtdescription.setText(description);
+                  IDticket=(String) jTable3.getValueAt(selectedRow, 0);
                
                   
                   
@@ -1793,6 +1794,7 @@ try {
         });
 
   }
+  
     
     private void initializedash(){
         mainPanel.removeAll();
