@@ -953,13 +953,14 @@ public class TechnicienForm extends javax.swing.JFrame {
          String Statut = (String) jComboBox2.getSelectedItem();
          int technicienid = TechnicienInfo.id;
          if (Statut == "Ferme") {
-             String sql2 = "update ticket set DateCloture=NOW()where TicketID=?";
+             String sql2 = "update ticket set DateCloture=NOW(),Statut=? where TicketID=?";
              PreparedStatement inserconfirme2 = cnx.prepareStatement(sql2);
               inserconfirme2.setString(1, ticketid);
+              inserconfirme2.setString(2, Statut);
              inserconfirme2.executeUpdate();
          }
          else{
-              String sql2 = "update ticket set Statut=? where TicketID=?";
+              String sql2 = "update ticket set Statut=?, where TicketID=?";
              PreparedStatement inserconfirme2 = cnx.prepareStatement(sql2);
               inserconfirme2.setString(1, Statut);
               inserconfirme2.setString(2, ticketid);

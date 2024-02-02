@@ -13,6 +13,7 @@ import java.util.logging.Logger;
 import java.sql.ResultSet;
 
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 
 
@@ -73,6 +74,35 @@ PreparedStatement ps = cnx.prepareStatement("INSERT INTO ticket (Description, Ca
          }
         
     }
+    
+    private void affichage() {
+    try {
+        Connection cnx = Help_desk.getConnection();
+        DefaultTableModel model = new DefaultTableModel(new String[]{"TicketID", "Description", "DateOuverture", "DateCloture", "Statut", "Priorite"}, 0);
+        String data[] = new String[6];
+
+      
+        String query = "select * from ticket where EmployeID = ?;";
+        PreparedStatement ps = cnx.prepareStatement(query);
+        ps.setInt(1, EmployeInfo.id);
+
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            data[0] = rs.getString("TicketID");
+            data[1] = rs.getString("Description");
+            data[2] = rs.getString("DateOuverture");
+            data[3] = rs.getString("DateCloture");
+            data[4] = rs.getString("Statut");
+            data[5] = rs.getString("Priorite");
+
+            model.addRow(data);
+        }
+
+        jTable1.setModel(model);
+    } catch (SQLException ex) {
+        ex.printStackTrace(); // Affiche l'erreur dans la console, à adapter selon votre gestion des erreurs
+    }
+}
 
     private void infdashboard(){
      
@@ -883,10 +913,15 @@ PreparedStatement ps = cnx.prepareStatement("INSERT INTO ticket (Description, Ca
 
     private void jPanel6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel6MouseClicked
         sidebardash.setBackground(Blueciel);
- 
+  mainPanel.removeAll();
+        mainPanel.add(History);
+         mainPanel.repaint();
+        mainPanel.revalidate();
          jPanel6.setBackground(Selected);
          jPanel5.setBackground(Blueciel);
           sidebarProfil.setBackground(Blueciel);
+          
+          affichage();
         // TODO add your handling code here:
     }//GEN-LAST:event_jPanel6MouseClicked
 
